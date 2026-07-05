@@ -1,0 +1,189 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+
+  --background: oklch(0 0 0);
+  --foreground: oklch(0.96 0.01 160);
+
+  --card: oklch(0.16 0.008 165);
+  --card-foreground: oklch(0.96 0.01 160);
+
+  --popover: oklch(0.14 0.008 165);
+  --popover-foreground: oklch(0.96 0.01 160);
+
+  /* emerald #10b981 */
+  --primary: oklch(0.696 0.17 162.5);
+  --primary-foreground: oklch(0.09 0.02 165);
+
+  --secondary: oklch(0.2 0.01 165);
+  --secondary-foreground: oklch(0.9 0.02 160);
+
+  --muted: oklch(0.18 0.008 165);
+  --muted-foreground: oklch(0.62 0.03 162);
+
+  --accent: oklch(0.22 0.03 165);
+  --accent-foreground: oklch(0.9 0.05 162);
+
+  --destructive: oklch(0.62 0.2 25);
+  --destructive-foreground: oklch(0.98 0 0);
+
+  --border: oklch(0.696 0.17 162.5 / 22%);
+  --input: oklch(0.696 0.17 162.5 / 15%);
+  --ring: oklch(0.696 0.17 162.5 / 60%);
+
+  --panel: oklch(0.05 0.006 165 / 70%);
+  --elevated: oklch(0.12 0.008 165);
+
+  /* syntax highlighting */
+  --syntax-keyword: oklch(0.72 0.14 330);
+  --syntax-string: oklch(0.8 0.16 150);
+  --syntax-function: oklch(0.78 0.13 200);
+  --syntax-comment: oklch(0.5 0.02 165);
+  --syntax-number: oklch(0.82 0.13 80);
+  --syntax-punctuation: oklch(0.7 0.02 165);
+
+  --radius: 0.625rem;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  background: var(--background);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'JetBrains Mono', monospace;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: oklch(0.696 0.17 162.5 / 40%);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(0.696 0.17 162.5 / 25%);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.696 0.17 162.5 / 45%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply bg-background;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  /* Matrix scanline / grid backdrop */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, oklch(0.696 0.17 162.5 / 5%) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(0.696 0.17 162.5 / 5%) 1px, transparent 1px);
+    background-size: 42px 42px;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 12px oklch(0.696 0.17 162.5 / 45%);
+  }
+
+  .shadow-glow {
+    box-shadow: 0 0 0 1px oklch(0.696 0.17 162.5 / 25%), 0 0 24px oklch(0.696 0.17 162.5 / 12%);
+  }
+
+  /* Blinking terminal caret */
+  .caret::after {
+    content: '';
+    display: inline-block;
+    width: 0.5rem;
+    height: 1.05em;
+    margin-left: 2px;
+    translate: 0 0.15em;
+    background: var(--primary);
+    animation: caret-blink 1s steps(1) infinite;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: oklch(0.696 0.17 162.5 / 30%) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: oklch(0.696 0.17 162.5 / 25%);
+    border-radius: 999px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.696 0.17 162.5 / 45%);
+  }
+}
+
+@keyframes caret-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fade-up 0.3s ease-out both;
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+.animate-scan {
+  animation: scan 3s linear infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+.animate-pulse-dot {
+  animation: pulse-dot 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
